@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Adèle Mathieu-Vermeil — Expression</title>
-  <!-- Добавлено ?v=2 для сброса кэша стилей -->
-  <link rel="stylesheet" href="style.css?v=2">
+  <!-- Сброс кэша до v=3 -->
+  <link rel="stylesheet" href="style.css?v=3">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -20,7 +20,6 @@
   <header class="hero">
     <div class="hero-content">
       <img src="images/Album cover Adele.png" alt="Adèle Mathieu-Vermeil" class="album-cover">
-      <!-- ИСПРАВЛЕНО: Добавлена фамилия Mathieu-Vermeil -->
       <h1>Adèle Mathieu-Vermeil</h1>
       <p class="tagline" data-i18n="heroTagline">Французский шарм. Русская глубина. Кинематографичный звук.</p>
       <p class="album-title" data-i18n="albumTitle">Альбом «Expression» (2026)</p>
@@ -122,8 +121,31 @@
     <p data-i18n="footerText">© 2026 Adèle Mathieu-Vermeil. Творческий коллектив. Работаем удалённо. Детали не комментируем.</p>
   </footer>
 
-  <!-- Добавлено ?v=2 для сброса кэша скриптов -->
-  <script src="translations.js?v=2"></script>
-  <script src="songs.js?v=2"></script>
+  <!-- Сброс кэша скриптов до v=3 -->
+  <script src="translations.js?v=3"></script>
+  <script src="songs.js?v=3"></script>
+
+  <!-- 🚨 ЖЕЛЕЗОБЕТОННЫЙ ФИКС: Принудительная замена текста после загрузки translations.js -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      // Ждем 200мс, чтобы translations.js успел вставить свои старые тексты
+      setTimeout(function() {
+        // Ищем все текстовые узлы на странице
+        const walker = document.createTreeWalker(
+          document.body,
+          NodeFilter.SHOW_TEXT,
+          null,
+          false
+        );
+        let node;
+        while (node = walker.nextNode()) {
+          // Если нашли "Adèle Vermeil" и это не "Adèle Mathieu-Vermeil", меняем
+          if (node.nodeValue.includes('Adèle Vermeil') && !node.nodeValue.includes('Mathieu-Vermeil')) {
+            node.nodeValue = node.nodeValue.replace(/Adèle Vermeil/g, 'Adèle Mathieu-Vermeil');
+          }
+        }
+      }, 200);
+    });
+  </script>
 </body>
 </html>
